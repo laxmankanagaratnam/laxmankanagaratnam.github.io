@@ -5,13 +5,13 @@
   <meta name="google-site-verification" content="ED8T8fXIkeAnCf_O30Sc8ZE0vodMEgtw0tzs3NkbesI">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Laxman Kanagaratnam — Physics & Astronomy at the University of Vienna. Research in star formation and galactic structure.">
-  <meta name="theme-color" content="#0a0d14">
+  <meta name="theme-color" content="#090c12">
   <meta property="og:title" content="Laxman Kanagaratnam">
   <meta property="og:description" content="Physics & Astronomy at the University of Vienna. Research in star formation and galactic structure.">
   <meta property="og:image" content="https://laxmankanagaratnam.github.io/assets/images/me.jpg">
   <meta property="og:url" content="https://laxmankanagaratnam.github.io">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23d9bd8a' d='M32 2 38 26 62 32 38 38 32 62 26 38 2 32 26 26Z'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23dcc08d' d='M32 2 38 26 62 32 38 38 32 62 26 38 2 32 26 26Z'/%3E%3C/svg%3E">
   <title>Laxman Kanagaratnam · Astronomy, University of Vienna</title>
   <script type="application/ld+json">
   {
@@ -39,29 +39,41 @@
 
     :root {
       --serif: Georgia, 'Times New Roman', serif;
-      --max-w: 42rem;
+      --rail: 19rem;
+      --page: 82rem;
+      --measure: 64ch;
     }
 
     [data-theme="dark"] {
-      --bg: #0a0d14;
-      --text: #d6d9e0;
-      --text-dim: #8a8f9e;
-      --heading: #eceef2;
-      --accent: #d9bd8a;
-      --rule: rgba(217, 189, 138, 0.25);
-      --border: rgba(255, 255, 255, 0.1);
+      --bg: #090c12;
+      --hover: rgba(255, 255, 255, 0.032);
+      --text: #d7dae1;
+      --text-dim: #888e9c;
+      --heading: #edeff3;
+      --accent: #dcc08d;
+      --rule: rgba(220, 192, 141, 0.26);
+      --border: rgba(255, 255, 255, 0.085);
+      --photo-ring: rgba(255, 255, 255, 0.12);
       --star-opacity: 1;
+      --aurora:
+        radial-gradient(55rem 38rem at 12% -5%, rgba(84, 118, 196, 0.13), transparent 62%),
+        radial-gradient(45rem 34rem at 105% 108%, rgba(220, 192, 141, 0.07), transparent 60%);
     }
 
     [data-theme="light"] {
-      --bg: #faf8f3;
+      --bg: #fbf9f4;
+      --hover: rgba(0, 0, 0, 0.028);
       --text: #33383f;
-      --text-dim: #767c87;
-      --heading: #1d2129;
+      --text-dim: #737a85;
+      --heading: #1c2028;
       --accent: #8a6420;
       --rule: rgba(138, 100, 32, 0.3);
-      --border: rgba(0, 0, 0, 0.12);
+      --border: rgba(0, 0, 0, 0.1);
+      --photo-ring: rgba(0, 0, 0, 0.12);
       --star-opacity: 0;
+      --aurora:
+        radial-gradient(55rem 38rem at 12% -5%, rgba(110, 140, 205, 0.09), transparent 62%),
+        radial-gradient(45rem 34rem at 105% 108%, rgba(196, 158, 90, 0.09), transparent 60%);
     }
 
     html { scroll-behavior: smooth; }
@@ -70,7 +82,7 @@
       font-family: var(--serif);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.72;
       font-size: 1.0625rem;
       -webkit-font-smoothing: antialiased;
       transition: background 0.6s ease, color 0.4s ease;
@@ -80,7 +92,7 @@
       color: var(--accent);
       text-decoration: none;
       border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, color 0.2s ease;
     }
     a:hover { border-bottom-color: var(--accent); }
     ::selection { background: var(--accent); color: var(--bg); }
@@ -90,213 +102,283 @@
       outline-offset: 3px;
       border-radius: 2px;
     }
-    .skip {
-      position: absolute;
-      left: -9999px;
-      z-index: 10;
-    }
+    .skip { position: absolute; left: -9999px; }
     .skip:focus {
-      left: 1rem; top: 1rem;
-      position: fixed;
-      background: var(--bg);
-      padding: 0.5rem 1rem;
-      border: 1px solid var(--accent);
-      border-radius: 4px;
+      position: fixed; left: 1rem; top: 1rem; z-index: 20;
+      background: var(--bg); padding: 0.5rem 1rem;
+      border: 1px solid var(--accent); border-radius: 4px;
     }
 
+    /* ---- Backdrop ---- */
     #starfield {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
+      position: fixed; inset: 0; z-index: 0;
       pointer-events: none;
       opacity: var(--star-opacity);
       transition: opacity 0.8s ease;
     }
+    .aurora {
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none;
+      background: var(--aurora);
+      transition: background 0.8s ease;
+    }
 
-    .page {
+    /* ---- Layout ---- */
+    .layout {
       position: relative;
       z-index: 1;
-      max-width: var(--max-w);
+      max-width: var(--page);
       margin: 0 auto;
-      padding: 0 1.5rem 4rem;
+      padding: 0 1.5rem 3rem;
     }
 
-    /* ---- Header ---- */
-    header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.75rem 0;
-      font-size: 0.9rem;
+    /* ---- Rail (profile column) ---- */
+    .rail { padding: 2.25rem 0 0; text-align: center; }
+    .rail img {
+      width: 116px; height: 148px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--photo-ring);
+      display: block;
+      margin: 0 auto 1.4rem;
     }
-    header nav { display: flex; gap: 1.4rem; align-items: baseline; }
-    header nav a { color: var(--text-dim); }
-    header nav a:hover { color: var(--accent); }
-    .brand { color: var(--heading); }
+    .rail h1 {
+      font-size: 1.85rem;
+      font-weight: normal;
+      color: var(--heading);
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.6rem;
+    }
+    .role {
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      line-height: 1.8;
+    }
+
+    .rail nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem 1.1rem;
+      margin: 1.6rem 0 1.2rem;
+      font-size: 0.92rem;
+    }
+    .rail nav a { color: var(--text-dim); border-bottom-color: transparent; }
+    .rail nav a:hover, .rail nav a.active { color: var(--accent); }
+
+    .rail-links {
+      font-size: 0.92rem;
+      color: var(--text-dim);
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+    .rail-links .sep { margin: 0 0.45rem; opacity: 0.45; }
+
+    .vela { display: none; margin-top: auto; padding-top: 2rem; }
+    .vela svg { overflow: visible; opacity: 0.9; }
+    .vela path { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .vela circle { fill: var(--accent); }
 
     .theme-toggle {
-      background: none;
+      position: fixed;
+      top: 1.1rem; right: 1.1rem;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 999px;
       color: var(--text-dim);
       font-family: var(--serif);
-      font-size: 0.85rem;
-      width: 2rem; height: 2rem;
+      font-size: 0.9rem;
+      width: 2.1rem; height: 2.1rem;
       cursor: pointer;
       line-height: 1;
       transition: color 0.2s ease, border-color 0.2s ease;
-      align-self: center;
     }
     .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
 
-    /* ---- Hero ---- */
-    .hero { padding: 4rem 0 3.5rem; }
-    .hero img {
-      width: 108px; height: 138px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      float: right;
-      margin: 0.4rem 0 1rem 1.75rem;
-    }
-    .hero h1 {
-      font-size: clamp(2rem, 5.5vw, 2.75rem);
-      font-weight: normal;
-      color: var(--heading);
-      letter-spacing: 0.01em;
-      line-height: 1.15;
-      margin-bottom: 1.25rem;
-    }
-    .hero .role {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--text-dim);
-      margin-bottom: 1.5rem;
-    }
-    .hero p { max-width: 34rem; margin-bottom: 1.5rem; }
-    .hero-links { font-size: 0.95rem; color: var(--text-dim); }
-    .hero-links span { margin: 0 0.5rem; color: var(--text-dim); opacity: 0.5; }
+    /* ---- Main ---- */
+    main { padding-top: 2.5rem; }
 
-    /* ---- Vela constellation divider ---- */
-    .vela {
-      display: flex;
-      justify-content: center;
-      padding: 0.5rem 0 1.5rem;
+    .lead {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      max-width: var(--measure);
+      color: var(--text);
     }
-    .vela svg { overflow: visible; }
-    .vela path { fill: none; stroke: var(--rule); stroke-width: 1; }
-    .vela circle { fill: var(--accent); }
 
-    /* ---- Sections ---- */
-    section { padding: 2.25rem 0; }
+    section { padding: 2.5rem 0 0.5rem; }
     section h2 {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: normal;
       text-transform: uppercase;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.24em;
       color: var(--accent);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
     }
     section h2::after {
       content: '';
       display: block;
-      width: 100%;
       height: 1px;
       background: var(--rule);
-      margin-top: 0.6rem;
+      margin-top: 0.55rem;
     }
 
-    .entry { padding: 1.15rem 0; }
-    .entry + .entry { border-top: 1px solid var(--border); }
-    .entry-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
+    /* ---- Entries ---- */
+    .entry {
+      padding: 1.2rem 1rem;
+      margin: 0 -1rem;
+      border-radius: 8px;
+      transition: background 0.25s ease;
     }
-    .entry-head h3 {
-      font-size: 1.05rem;
+    .entry:hover { background: var(--hover); }
+    .entry + .entry { border-top: 1px solid var(--border); }
+    .entry h3 {
+      font-size: 1.06rem;
       font-weight: normal;
       color: var(--heading);
     }
     .entry-date {
       font-size: 0.85rem;
       color: var(--text-dim);
-
-      white-space: nowrap;
+      letter-spacing: 0.04em;
     }
-    .entry-sub { font-size: 0.9rem; color: var(--text-dim); }
-    .entry p:not(.entry-sub) { font-size: 0.95rem; margin-top: 0.4rem; }
+    .entry-sub { font-size: 0.92rem; color: var(--text-dim); }
+    .entry p:not(.entry-sub) {
+      font-size: 0.97rem;
+      margin-top: 0.45rem;
+      max-width: var(--measure);
+    }
 
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
-    @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 0 3.5rem; }
 
-    /* ---- Contact ---- */
-    .contact-address { margin-top: 0.9rem; font-size: 0.9rem; color: var(--text-dim); }
+    .cv-note {
+      margin-top: 2.5rem;
+      padding: 1.35rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text-dim);
+    }
+
+    .contact-address { margin-top: 0.9rem; font-size: 0.92rem; color: var(--text-dim); }
+
+    footer {
+      padding: 3rem 0 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+    footer .glyph { color: var(--accent); }
+
+    /* ---- Phones: keep the centred, stacked profile ---- */
+    @media (max-width: 640px) {
+      body { font-size: 1rem; }
+      .lead { text-align: center; }
+      section { padding: 2rem 0 0.5rem; }
+    }
+
+    /* ---- Desktop: two-column layout ---- */
+    @media (min-width: 1024px) {
+      .layout {
+        display: grid;
+        grid-template-columns: var(--rail) minmax(0, 1fr);
+        gap: 0 5.5rem;
+        align-items: start;
+        padding: 0 3.5rem 4rem;
+      }
+
+      .rail {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        max-height: 100vh;
+        overflow-y: auto;
+        scrollbar-width: none;
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        padding: 3.25rem 0 2rem;
+      }
+      .rail::-webkit-scrollbar { display: none; }
+      .rail img { margin: 0 0 1.6rem; width: 132px; height: 168px; }
+      .rail h1 { font-size: 2.05rem; }
+
+      .rail nav {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 0.15rem;
+        margin: 1.9rem 0 1.5rem;
+      }
+      .rail nav a {
+        position: relative;
+        padding: 0.16rem 0 0.16rem 1.15rem;
+      }
+      .rail nav a::before {
+        content: '';
+        position: absolute;
+        left: 0; top: 50%;
+        width: 0.5rem; height: 1px;
+        background: currentColor;
+        opacity: 0;
+        transform: translateX(-0.35rem);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+      .rail nav a:hover::before, .rail nav a.active::before {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .vela { display: block; }
+
+      main { padding-top: 3.25rem; }
+      section { padding: 3rem 0 0.5rem; }
+      .lead { font-size: 1.22rem; }
+
+      /* Date moves into its own left column — fills the width, reads like a timeline */
+      .entry {
+        display: grid;
+        grid-template-columns: 7.5rem minmax(0, 1fr);
+        gap: 0 2.25rem;
+        align-items: baseline;
+      }
+      .entry-date { grid-column: 1; grid-row: 1; text-align: right; }
+      .entry > :not(.entry-date) { grid-column: 2; }
+
+      /* Line the two-column block up with the content column of the timeline rows */
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+        margin-left: calc(7.5rem + 2.25rem);
+      }
+      .two-col .entry { display: block; }
+      .two-col .entry + .entry { border-top: none; }
+    }
+
+    @media (min-width: 1440px) {
+      :root { --rail: 21rem; --page: 88rem; }
+      .layout { gap: 0 7rem; padding: 0 5rem 4rem; }
+      .lead { font-size: 1.28rem; }
+    }
 
     /* ---- Scroll reveal — pure CSS, degrades gracefully ---- */
     @supports (animation-timeline: view()) {
-      main section:not(.hero), .vela {
+      main section {
         animation: rise both;
         animation-timeline: view();
-        animation-range: entry 0% entry 70%;
+        animation-range: entry 0% entry 65%;
       }
       @media (prefers-reduced-motion: reduce) {
-        main section:not(.hero), .vela { animation: none; }
+        main section { animation: none; }
       }
     }
     @keyframes rise {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: none; }
-    }
-
-    /* ---- CV link ---- */
-    .cv-note {
-      margin-top: 3rem;
-      padding: 1.4rem 0;
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      text-align: center;
-
-      font-size: 0.95rem;
-      color: var(--text-dim);
-    }
-
-    footer {
-      padding-top: 3rem;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--text-dim);
-    }
-    footer .glyph { color: var(--accent); font-style: normal; }
-
-    /* ---- Mobile layout ---- */
-    @media (max-width: 640px) {
-      body { font-size: 1rem; }
-      header {
-        flex-direction: column;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 1.4rem 0 1rem;
-      }
-      header nav { gap: 1.1rem; flex-wrap: wrap; justify-content: center; }
-      .hero { padding: 2rem 0 2.5rem; text-align: center; }
-      .hero img {
-        float: none;
-        display: block;
-        width: 112px; height: 144px;
-        margin: 0 auto 1.5rem;
-      }
-      .hero p { margin-left: auto; margin-right: auto; }
-      section { padding: 1.75rem 0; }
-      .entry-head {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0;
-      }
-      .entry-date { white-space: normal; }
     }
   </style>
 </head>
@@ -304,237 +386,248 @@
 <body>
 
 <canvas id="starfield"></canvas>
+<div class="aurora"></div>
 
-<div class="page">
+<a class="skip" href="#main">Skip to content</a>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
 
-  <a class="skip" href="#main">Skip to content</a>
+<div class="layout">
 
-  <header>
-    <a class="brand" href="#">Laxman Kanagaratnam</a>
-    <nav>
+  <aside class="rail">
+    <img src="assets/images/me-web.jpg" alt="Laxman Kanagaratnam" width="317" height="480">
+    <h1>Laxman<br>Kanagaratnam</h1>
+    <p class="role">MSc Astronomy<br>University of Vienna</p>
+
+    <nav id="nav">
+      <a href="#about">About</a>
       <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
       <a href="#education">Education</a>
       <a href="#teaching">Teaching</a>
+      <a href="#service">Service</a>
+      <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
-      <a href="assets/docs/Laxman.pdf" download>CV</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
+      <a href="assets/docs/Laxman.pdf" download>CV (PDF)</a>
     </nav>
-  </header>
+
+    <p class="rail-links">
+      <a href="mailto:laxman.kanagaratnam@univie.ac.at">Email</a><span class="sep">·</span>
+      <a href="https://github.com/laxmankanagaratnam" target="_blank" rel="noopener">GitHub</a><span class="sep">·</span>
+      <a href="https://orcid.org/0009-0006-7566-4137" target="_blank" rel="noopener">ORCID</a><span class="sep">·</span>
+      <a href="https://www.researchgate.net/profile/Laxman-Kanagaratnam" target="_blank" rel="noopener">ResearchGate</a>
+    </p>
+
+    <!-- Vela — drawn from the real positions of its brightest stars -->
+    <div class="vela" aria-hidden="true">
+      <svg viewBox="0 0 240 90" width="190" height="71">
+        <title>Vela, the Sail</title>
+        <path d="M2 42 L55 88 L111 90 L162 88 L238 55 L124 0 L90 18 Z"/>
+        <circle cx="2" cy="42" r="2.6"><title>γ Velorum (Regor)</title></circle>
+        <circle cx="55" cy="88" r="2.3"><title>δ Velorum (Alsephina)</title></circle>
+        <circle cx="90" cy="18" r="2.1"><title>λ Velorum (Suhail)</title></circle>
+        <circle cx="111" cy="90" r="2"><title>κ Velorum (Markeb)</title></circle>
+        <circle cx="238" cy="55" r="1.8"><title>μ Velorum</title></circle>
+        <circle cx="162" cy="88" r="1.5"><title>φ Velorum</title></circle>
+        <circle cx="124" cy="0" r="1.5"><title>ψ Velorum</title></circle>
+      </svg>
+    </div>
+  </aside>
 
   <main id="main">
 
-  <section class="hero" id="about">
-    <img src="assets/images/me-web.jpg" alt="Laxman Kanagaratnam" width="317" height="480">
-    <h1>Laxman Kanagaratnam</h1>
-    <p class="role">MSc student &middot; Department of Astrophysics &middot; University of Vienna</p>
-    <p>
-      I study astronomy and physics at the University of Vienna, currently as an
-      MSc student in astronomy, and work in the
-      <a href="https://joaoalves.org" target="_blank" rel="noopener">Alves Lab</a>
-      on stellar clustering in the Vela region. I am driven by the question of how
-      large-scale structure in the Milky Way forms and evolves.
-    </p>
-    <p class="hero-links">
-      <a href="mailto:laxman.kanagaratnam@univie.ac.at">Email</a><span>&middot;</span>
-      <a href="https://github.com/laxmankanagaratnam" target="_blank" rel="noopener">GitHub</a><span>&middot;</span>
-      <a href="https://orcid.org/0009-0006-7566-4137" target="_blank" rel="noopener">ORCID</a><span>&middot;</span>
-      <a href="https://www.researchgate.net/profile/Laxman-Kanagaratnam" target="_blank" rel="noopener">ResearchGate</a>
-    </p>
-  </section>
-
-  <!-- Vela — drawn from the real positions of its brightest stars -->
-  <div class="vela" aria-hidden="true">
-    <svg viewBox="0 0 240 90" width="210" height="79">
-      <title>Vela, the Sail</title>
-      <path d="M2 42 L55 88 L111 90 L162 88 L238 55 L124 0 L90 18 Z"/>
-      <circle cx="2" cy="42" r="2.6"><title>γ Velorum (Regor)</title></circle>
-      <circle cx="55" cy="88" r="2.3"><title>δ Velorum (Alsephina)</title></circle>
-      <circle cx="90" cy="18" r="2.1"><title>λ Velorum (Suhail)</title></circle>
-      <circle cx="111" cy="90" r="2"><title>κ Velorum (Markeb)</title></circle>
-      <circle cx="238" cy="55" r="1.8"><title>μ Velorum</title></circle>
-      <circle cx="162" cy="88" r="1.5"><title>φ Velorum</title></circle>
-      <circle cx="124" cy="0" r="1.5"><title>ψ Velorum</title></circle>
-    </svg>
-  </div>
-
-  <section id="research">
-    <h2>Research</h2>
-    <div class="entry">
-      <div class="entry-head">
-        <h3>Large-Scale Structure in the Vela Region</h3>
-        <span class="entry-date">2025 – 2026</span>
-      </div>
-      <p class="entry-sub">Bachelor thesis &middot; Alves Lab, University of Vienna</p>
-      <p>
-        My thesis investigates the large-scale structure in the Vela region using Gaia DR3
-        data. I applied the SigMA clustering algorithm, developed by Sebastian Ratzenböck,
-        to identify and characterise stellar groups. Supervised by Alena Rottensteiner
-        (PhD student, University of Vienna).
+    <section id="about">
+      <p class="lead">
+        I am an astronomy student at the University of Vienna and work in the
+        <a href="https://joaoalves.org" target="_blank" rel="noopener">Alves Lab</a>
+        on stellar clustering in the Vela region. I am drawn to the question of how
+        large-scale structure in the Milky Way forms and evolves — and to the moment
+        when a catalogue as rich as Gaia turns into structure you can actually see.
+        Most of my time goes into clustering algorithms and into making them more
+        reliable.
       </p>
-    </div>
-    <div class="entry">
-      <div class="entry-head">
-        <h3>Noise Removal Strategy for SigMA</h3>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+      <div class="entry">
         <span class="entry-date">ongoing</span>
+        <h3>Noise Removal Algorithm for SigMA</h3>
+        <p class="entry-sub">Alves Lab, University of Vienna</p>
+        <p>
+          I am developing a noise-removal algorithm for SigMA to improve its robustness
+          against field contamination in dense stellar environments.
+        </p>
       </div>
-      <p class="entry-sub">Alves Lab, University of Vienna</p>
-      <p>
-        I am developing a noise-removal strategy for the SigMA clustering algorithm,
-        improving its robustness against field contamination in dense stellar environments.
-      </p>
-    </div>
-  </section>
+      <div class="entry">
+        <span class="entry-date">2025 – 2026</span>
+        <h3>Large-Scale Structure in the Vela Region</h3>
+        <p class="entry-sub">Alves Lab, University of Vienna</p>
+        <p>
+          I benchmarked the SigMA clustering algorithm on the Vela region using Gaia DR3
+          data — testing how reliably it recovers stellar groups, and what it reveals
+          about the large-scale structure of the region.
+        </p>
+      </div>
+    </section>
 
-  <section id="publications">
-    <h2>Publications</h2>
-    <div class="entry">
-      <p>
-        Nothing published yet — I hope to work towards a first publication during my
-        master's, building on my bachelor thesis.
-      </p>
-    </div>
-  </section>
+    <section id="publications">
+      <h2>Publications</h2>
+      <div class="entry">
+        <p>
+          Nothing published yet — I hope to work towards a first publication during my
+          master's, building on my work on the Vela region.
+        </p>
+      </div>
+    </section>
 
-  <section id="education">
-    <h2>Education</h2>
-    <div class="entry">
-      <div class="entry-head">
-        <h3>MSc Astronomy</h3>
+    <section id="education">
+      <h2>Education</h2>
+      <div class="entry">
         <span class="entry-date">2026 – 2028</span>
+        <h3>MSc Astronomy</h3>
+        <p class="entry-sub">University of Vienna</p>
       </div>
-      <p class="entry-sub">University of Vienna</p>
-    </div>
-    <div class="entry">
-      <div class="entry-head">
-        <h3>BSc Physics</h3>
+      <div class="entry">
         <span class="entry-date">2025 – 2027</span>
+        <h3>BSc Physics</h3>
+        <p class="entry-sub">
+          University of Vienna<br>
+          Thesis advisors: Prof. Christoph Dellago &amp; Alena Rottensteiner
+        </p>
       </div>
-      <p class="entry-sub">University of Vienna &middot; 141/180 ECTS &middot; expected graduation June 2027<br>Thesis advisors: Prof. Christoph Dellago &amp; Alena Rottensteiner</p>
-    </div>
-    <div class="entry">
-      <div class="entry-head">
-        <h3>BSc Astronomy</h3>
+      <div class="entry">
         <span class="entry-date">2024 – 2026</span>
+        <h3>BSc Astronomy</h3>
+        <p class="entry-sub">
+          University of Vienna · completed June 2026<br>
+          Thesis advisor: Alena Rottensteiner
+        </p>
       </div>
-      <p class="entry-sub">University of Vienna &middot; completed June 2026<br>Thesis advisor: Alena Rottensteiner</p>
-    </div>
-    <div class="entry">
-      <div class="entry-head">
-        <h3>MIT OpenCourseWare</h3>
+      <div class="entry">
         <span class="entry-date">2025 – present</span>
+        <h3>MIT OpenCourseWare</h3>
+        <p class="entry-sub">Self-study · physics lectures to compensate for schedule conflicts</p>
       </div>
-      <p class="entry-sub">Self-study &middot; physics lectures to compensate for schedule conflicts</p>
-    </div>
-  </section>
+    </section>
 
-  <section id="teaching">
-    <h2>Teaching</h2>
-    <div class="entry">
-      <div class="entry-head">
-        <h3>Dynamics and Thermodynamics</h3>
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <div class="entry">
+        <span class="entry-date">2026/27</span>
+        <h3>Interstellar Medium and Star Formation</h3>
+        <p class="entry-sub">
+          TA, University of Vienna · winter term 2026<br>
+          with Prof. João Alves
+        </p>
+      </div>
+      <div class="entry">
+        <span class="entry-date">2026/27</span>
+        <h3>Stars and Planetary Systems</h3>
+        <p class="entry-sub">
+          TA, University of Vienna · winter term 2026<br>
+          with Prof. Sudeshna Boro Saikia
+        </p>
+      </div>
+      <div class="entry">
         <span class="entry-date">2026</span>
+        <h3>Dynamics and Thermodynamics</h3>
+        <p class="entry-sub">
+          TA, University of Vienna · summer term 2026<br>
+          with Prof. Kristina Kislyakova &amp; Prof. Glenn van de Ven
+        </p>
       </div>
-      <p class="entry-sub">TA, University of Vienna &middot; supervised by Prof. Kislyakova &amp; Prof. van de Ven</p>
-    </div>
-    <div class="entry">
-      <div class="entry-head">
-        <h3>Medical Physics Laboratory</h3>
+      <div class="entry">
         <span class="entry-date">2025</span>
+        <h3>Medical Physics Laboratory</h3>
+        <p class="entry-sub">
+          TA, University of Veterinary Medicine Vienna · summer term 2025<br>
+          with Dr. Olga Jovanovic
+        </p>
       </div>
-      <p class="entry-sub">TA, University of Veterinary Medicine Vienna &middot; supervised by Dr. Olga Jovanovic</p>
-    </div>
-    <div class="entry">
-      <div class="entry-head">
+      <div class="entry">
+        <span class="entry-date">2023</span>
         <h3>Analysis I</h3>
-        <span class="entry-date">2023</span>
+        <p class="entry-sub">
+          TA and Senior Coach, ETH Zürich · winter term 2023<br>
+          with Prof. Alessio Figalli &amp; Dr. Alexander Caspar
+        </p>
       </div>
-      <p class="entry-sub">TA and Senior Coach, ETH Zürich &middot; supervised by Prof. Figalli &amp; Dr. Caspar</p>
-    </div>
-  </section>
+    </section>
 
-  <section id="experience">
-    <h2>Volunteering &amp; Projects</h2>
-    <div class="entry">
-      <div class="entry-head">
-        <h3>Academic Community Contributions</h3>
+    <section id="service">
+      <h2>Volunteering &amp; Projects</h2>
+      <div class="entry">
         <span class="entry-date">2024 – present</span>
+        <h3>Academic Community Contributions</h3>
+        <p class="entry-sub">University of Vienna · semester summaries and exam-preparation notes for BSc Physics &amp; Astronomy students</p>
       </div>
-      <p class="entry-sub">University of Vienna &middot; semester summaries and exam-preparation notes for BSc Physics &amp; Astronomy students</p>
-    </div>
-    <div class="entry">
-      <div class="entry-head">
+      <div class="entry">
+        <span class="entry-date">2023</span>
         <h3>aCentauri Solar Racing</h3>
-        <span class="entry-date">2023</span>
+        <p class="entry-sub">ETH Zürich · Bridgestone World Solar Challenge 2023</p>
       </div>
-      <p class="entry-sub">ETH Zürich &middot; Bridgestone World Solar Challenge 2023</p>
-    </div>
-    <div class="entry">
-      <div class="entry-head">
+      <div class="entry">
+        <span class="entry-date">2023</span>
         <h3>Physics I Formula Compendium</h3>
-        <span class="entry-date">2023</span>
+        <p class="entry-sub">ETH Zürich · co-developed the official LaTeX compendium, supervised by Prof. Werner Wegscheider</p>
       </div>
-      <p class="entry-sub">ETH Zürich &middot; co-developed the official LaTeX compendium, supervised by Prof. Wegscheider</p>
-    </div>
-    <div class="entry">
-      <div class="entry-head">
-        <h3>Matura Project Exhibitor</h3>
+      <div class="entry">
         <span class="entry-date">2020</span>
+        <h3>Matura Project Exhibitor</h3>
+        <p class="entry-sub">University of Basel · Saturday Morning Physics, supervised by PD Dr. Matthias Liebendörfer</p>
       </div>
-      <p class="entry-sub">University of Basel &middot; Saturday Morning Physics, supervised by PD Dr. Liebendorfer</p>
-    </div>
-  </section>
+    </section>
 
-  <section id="skills">
-    <h2>Skills &amp; Extras</h2>
-    <div class="two-col">
+    <section id="skills">
+      <h2>Skills &amp; Extras</h2>
+      <div class="two-col">
+        <div class="entry">
+          <h3>Programming &amp; Tools</h3>
+          <p class="entry-sub">Python (NumPy, matplotlib, pandas, Astropy), Jupyter, LaTeX, GitHub</p>
+        </div>
+        <div class="entry">
+          <h3>Astronomical Software</h3>
+          <p class="entry-sub">TOPCAT, Simbad, Muniwin, VStar, Minima27</p>
+        </div>
+      </div>
       <div class="entry">
-        <div class="entry-head"><h3>Programming &amp; Tools</h3></div>
-        <p class="entry-sub">Python (NumPy, matplotlib, pandas, Astropy), Jupyter, LaTeX, GitHub</p>
+        <h3>Extracurriculars</h3>
+        <p class="entry-sub">Private tutor for mathematics &amp; physics · Chess Club Therwil (former teacher &amp; member)</p>
       </div>
+
+      <p class="cv-note">
+        Full details in my <a href="assets/docs/Laxman.pdf" download>curriculum vitae</a>.
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
       <div class="entry">
-        <div class="entry-head"><h3 id="extracurriculars">Astronomical Software</h3></div>
-        <p class="entry-sub">TOPCAT, Simbad, Muniwin, VStar, Minima27</p>
+        <p>
+          The best way to reach me is by email at
+          <a href="mailto:laxman.kanagaratnam@univie.ac.at">laxman.kanagaratnam@univie.ac.at</a>.
+          You can also find me on
+          <a href="https://github.com/laxmankanagaratnam" target="_blank" rel="noopener">GitHub</a>,
+          <a href="https://orcid.org/0009-0006-7566-4137" target="_blank" rel="noopener">ORCID</a> and
+          <a href="https://www.researchgate.net/profile/Laxman-Kanagaratnam" target="_blank" rel="noopener">ResearchGate</a>.
+        </p>
+        <p class="contact-address">
+          Department of Astrophysics, University of Vienna<br>
+          Türkenschanzstraße 17, 1180 Vienna, Austria
+        </p>
       </div>
-    </div>
-    <div class="entry">
-      <div class="entry-head"><h3>Extracurriculars</h3></div>
-      <p class="entry-sub">Private tutor for mathematics &amp; physics &middot; Chess Club Therwil (former teacher &amp; member)</p>
-    </div>
+    </section>
 
-    <p class="cv-note">
-      Full details in my <a href="assets/docs/Laxman.pdf" download>curriculum vitae</a>.
-    </p>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <div class="entry">
-      <p>
-        The best way to reach me is by email at
-        <a href="mailto:laxman.kanagaratnam@univie.ac.at">laxman.kanagaratnam@univie.ac.at</a>.
-        You can also find me on
-        <a href="https://github.com/laxmankanagaratnam" target="_blank" rel="noopener">GitHub</a>,
-        <a href="https://orcid.org/0009-0006-7566-4137" target="_blank" rel="noopener">ORCID</a> and
-        <a href="https://www.researchgate.net/profile/Laxman-Kanagaratnam" target="_blank" rel="noopener">ResearchGate</a>.
-      </p>
-      <p class="contact-address">
-        Department of Astrophysics, University of Vienna<br>
-        Türkenschanzstraße 17, 1180 Vienna, Austria
-      </p>
-    </div>
-  </section>
+    <footer>
+      <p><span class="glyph">✦</span>&ensp;&copy; 2026 Laxman Kanagaratnam&ensp;<span class="glyph">✦</span></p>
+      <p>Last updated August 2026</p>
+    </footer>
 
   </main>
-
-  <footer>
-    <p><span class="glyph">✦</span>&ensp;&copy; 2026 Laxman Kanagaratnam&ensp;<span class="glyph">✦</span></p>
-    <p>Last updated July 2026</p>
-  </footer>
-
 </div>
 
 <script>
-// Theme toggle
+// ---- Theme ----
 const root = document.documentElement;
 const toggle = document.getElementById('themeToggle');
 
@@ -542,7 +635,7 @@ function applyTheme(theme) {
   root.setAttribute('data-theme', theme);
   toggle.textContent = theme === 'dark' ? '☾' : '☀';
   document.querySelector('meta[name="theme-color"]')
-    .setAttribute('content', theme === 'dark' ? '#0a0d14' : '#faf8f3');
+    .setAttribute('content', theme === 'dark' ? '#090c12' : '#fbf9f4');
 }
 applyTheme(localStorage.getItem('theme') ||
   (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
@@ -552,9 +645,10 @@ toggle.addEventListener('click', () => {
   localStorage.setItem('theme', next);
 });
 
-// Quiet starfield — faint, slowly twinkling stars (visible in dark mode only)
+// ---- Quiet starfield (dark mode only, via CSS opacity) ----
 const canvas = document.getElementById('starfield');
 const ctx = canvas.getContext('2d');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let stars = [];
 
 function resize() {
@@ -574,8 +668,6 @@ function resize() {
   }
 }
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 function drawFrame(time) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   for (const s of stars) {
@@ -593,6 +685,26 @@ function drawFrame(time) {
 resize();
 drawFrame(0);
 window.addEventListener('resize', () => { resize(); if (reduceMotion) drawFrame(0); });
+
+// ---- Highlight the section currently in view ----
+const links = [...document.querySelectorAll('#nav a[href^="#"]')];
+const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+const sections = [...document.querySelectorAll('main section')];
+
+if ('IntersectionObserver' in window) {
+  const seen = new Set();
+  const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) seen.add(e.target.id);
+      else seen.delete(e.target.id);
+    }
+    // The topmost visible section wins
+    const active = sections.find(s => seen.has(s.id));
+    links.forEach(a => a.classList.remove('active'));
+    if (active && byId.has(active.id)) byId.get(active.id).classList.add('active');
+  }, { rootMargin: '-15% 0px -70% 0px' });
+  sections.forEach(s => spy.observe(s));
+}
 </script>
 
 </body>
